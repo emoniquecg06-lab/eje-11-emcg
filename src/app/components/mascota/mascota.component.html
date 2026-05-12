@@ -1,0 +1,76 @@
+<div class="container mt-4">
+
+  <!-- FORMULARIO -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h2 class="card-title">Mascota</h2>
+
+      <div class="mb-3">
+        <label class="form-label">Nombre</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="mascota.nombre"
+          placeholder="Nombre de la mascota"
+        />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Edad</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="mascota.edad"
+          placeholder="Edad"
+        />
+      </div>
+
+      <div class="d-flex gap-2">
+        <button
+          class="btn"
+          [class.btn-success]="!modoEdicion"
+          [class.btn-warning]="modoEdicion"
+          (click)="guardar()"
+        >
+          {{ modoEdicion ? 'Actualizar' : 'Guardar' }}
+        </button>
+
+        <button
+          *ngIf="modoEdicion"
+          class="btn btn-secondary"
+          (click)="limpiar()"
+        >
+          Cancelar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <h2>Listado de Mascotas</h2>
+  <table class="table table-striped table-bordered">
+    <thead>
+      <tr>
+        <th>id</th>
+        <th>Nombre</th>
+        <th>Edad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of mascotas">
+        <td>{{ m.id }}</td>
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.edad }}</td>
+        <td>
+          <button class="btn btn-info btn-sm me-2 text-white" (click)="editar(m)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(m.id)">Eliminar</button>
+        </td>
+      </tr>
+      <tr *ngIf="mascotas.length === 0">
+        <td colspan="4" class="text-center text-muted">No hay mascotas registradas.</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
